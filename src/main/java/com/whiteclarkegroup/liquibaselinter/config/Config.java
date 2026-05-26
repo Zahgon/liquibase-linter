@@ -12,7 +12,6 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.google.common.collect.ImmutableListMultimap;
 import com.google.common.collect.ListMultimap;
 import com.whiteclarkegroup.liquibaselinter.config.rules.RuleConfig;
-
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.Arrays;
@@ -26,18 +25,18 @@ import java.util.stream.Collectors;
 public class Config {
 
     private final Pattern ignoreContextPattern;
+
     private final Pattern ignoreFilesPattern;
+
     private final ListMultimap<String, RuleConfig> rules;
+
     private final boolean failFast;
+
     private final String enableAfter;
+
     private final List<String> imports;
 
-    private Config(Pattern ignoreContextPattern,
-                   Pattern ignoreFilesPattern,
-                   ListMultimap<String, RuleConfig> rules,
-                   boolean failFast,
-                   String enableAfter,
-                   List<String> imports) {
+    private Config(Pattern ignoreContextPattern, Pattern ignoreFilesPattern, ListMultimap<String, RuleConfig> rules, boolean failFast, String enableAfter, List<String> imports) {
         this.ignoreContextPattern = ignoreContextPattern;
         this.ignoreFilesPattern = ignoreFilesPattern;
         this.rules = rules;
@@ -47,56 +46,62 @@ public class Config {
     }
 
     public static Config fromInputStream(final InputStream inputStream) throws IOException {
-        return new ObjectMapper().readValue(inputStream, Config.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Pattern getIgnoreContextPattern() {
-        return ignoreContextPattern;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Pattern getIgnoreFilesPattern() {
-        return ignoreFilesPattern;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ListMultimap<String, RuleConfig> getRules() {
-        return rules;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<RuleConfig> forRule(String ruleName) {
-        return rules.get(ruleName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<RuleConfig> getEnabledRuleConfig(String ruleName) {
-        return forRule(ruleName).stream().filter(RuleConfig::isEnabled).collect(Collectors.toList());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isRuleEnabled(String name) {
-        return rules.containsKey(name) && rules.get(name).stream().anyMatch(RuleConfig::isEnabled);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isFailFast() {
-        return failFast;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getEnableAfter() {
-        return enableAfter;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isEnabledAfter() {
-        return enableAfter != null && !enableAfter.isEmpty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     List<String> getImports() {
-        return this.imports;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
     public static class Builder {
+
         private Pattern ignoreContextPattern;
+
         private Pattern ignoreFilesPattern;
+
         private ListMultimap<String, RuleConfig> rules = ImmutableListMultimap.of();
+
         private boolean failFast;
+
         private String enableAfter;
+
         private List<String> imports = Collections.emptyList();
 
         public Builder() {
@@ -114,75 +119,59 @@ public class Config {
 
         @JsonProperty("ignore-context-pattern")
         public Builder withIgnoreContextPattern(String ignoreContextPattern) {
-            this.ignoreContextPattern = ignoreContextPattern != null ? Pattern.compile(ignoreContextPattern) : null;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder withIgnoreContextPattern(Pattern ignoreContextPattern) {
-            this.ignoreContextPattern = ignoreFilesPattern;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @JsonProperty("ignore-files-pattern")
         public Builder withIgnoreFilesPattern(String ignoreFilesPattern) {
-            this.ignoreFilesPattern = ignoreFilesPattern != null ? Pattern.compile(ignoreFilesPattern) : null;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder withIgnoreFilesPattern(Pattern ignoreFilesPattern) {
-            this.ignoreFilesPattern = ignoreFilesPattern;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @JsonProperty("rules")
         @JsonDeserialize(using = RuleConfigDeserializer.class)
         public Builder withRules(ListMultimap<String, RuleConfig> rules) {
-            this.rules = ImmutableListMultimap.copyOf(rules);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @JsonProperty("fail-fast")
         public Builder withFailFast(boolean failFast) {
-            this.failFast = failFast;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @JsonProperty("enable-after")
         public Builder withEnableAfter(String enableAfter) {
-            this.enableAfter = enableAfter;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @JsonProperty("import")
         @JsonFormat(with = JsonFormat.Feature.ACCEPT_SINGLE_VALUE_AS_ARRAY)
         public Builder withImports(String... imports) {
-            this.imports = Collections.unmodifiableList(Arrays.asList(imports));
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Config build() {
-            return new Config(ignoreContextPattern, ignoreFilesPattern, rules, failFast, enableAfter, imports);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     static class RuleConfigDeserializer extends JsonDeserializer<Object> {
 
         private static final ObjectMapper OBJECT_MAPPER = new ObjectMapper();
+
         private static final TypeReference<Map<String, Object>> VALUE_TYPE_REF = new TypeReference<Map<String, Object>>() {
         };
 
         @Override
         public ListMultimap<String, RuleConfig> deserialize(JsonParser jsonParser, DeserializationContext context) throws IOException {
-            final Map<String, Object> config = jsonParser.readValueAs(VALUE_TYPE_REF);
-            final ImmutableListMultimap.Builder<String, RuleConfig> ruleConfigs = new ImmutableListMultimap.Builder<>();
-            config.forEach((key, value) -> {
-                if (value instanceof List) {
-                    ((List) value).forEach(item -> populateConfigValue(ruleConfigs, key, item));
-                } else {
-                    populateConfigValue(ruleConfigs, key, value);
-                }
-            });
-            return ruleConfigs.build();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         private void populateConfigValue(ImmutableListMultimap.Builder<String, RuleConfig> ruleConfigs, String key, Object value) {
@@ -195,5 +184,4 @@ public class Config {
             }
         }
     }
-
 }

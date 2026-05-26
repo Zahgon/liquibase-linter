@@ -9,3 +9,8 @@ pom.xml.versionsBackup
 databasechangelog.csv
 databasechangelog.csv.new
 examples/gradle/build
+
+.aider*
+logs/
+.commit0_scripts/
+.github/workflows/

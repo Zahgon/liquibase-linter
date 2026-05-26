@@ -16,7 +16,6 @@ import liquibase.exception.ChangeLogParseException;
 import liquibase.parser.ChangeLogParser;
 import liquibase.parser.ChangeLogParserFactory;
 import liquibase.resource.ResourceAccessor;
-
 import java.io.IOException;
 import java.util.Collection;
 import java.util.Collections;
@@ -27,50 +26,28 @@ import java.util.stream.Stream;
 
 @SuppressWarnings("WeakerAccess")
 public class LintAwareChangeLogParser implements ChangeLogParser {
+
     private static final Collection<Reporter> REPORTERS = ImmutableList.of(new ConsoleReporter());
 
     protected final ConfigLoader configLoader = new ConfigLoader();
+
     private final Set<String> filesParsed = Sets.newConcurrentHashSet();
+
     private final ChangeLogLinter changeLogLinter = new ChangeLogLinter();
+
     private final Report report = new Report();
+
     protected Config config;
+
     private String rootPhysicalChangeLogLocation;
 
     @Override
     public DatabaseChangeLog parse(String physicalChangeLogLocation, ChangeLogParameters changeLogParameters, ResourceAccessor resourceAccessor) throws ChangeLogParseException {
-        if (rootPhysicalChangeLogLocation == null) {
-            rootPhysicalChangeLogLocation = physicalChangeLogLocation;
-        }
-
-        loadConfig(resourceAccessor);
-
-        DatabaseChangeLog changeLog = getDatabaseChangeLog(physicalChangeLogLocation, changeLogParameters, resourceAccessor);
-
-        if (!changeLog.getChangeSets().isEmpty()) {
-            checkDuplicateIncludes(physicalChangeLogLocation, config);
-        }
-
-        RuleRunner ruleRunner = new RuleRunner(config, filesParsed);
-
-        changeLogLinter.lintChangeLog(changeLog, config, ruleRunner);
-
-        report.merge(ruleRunner.getReport());
-
-        if (hasFinishedParsing(physicalChangeLogLocation)) {
-            checkForFilesNotIncluded(config, resourceAccessor);
-            runReports(report);
-        }
-
-        filesParsed.add(physicalChangeLogLocation);
-
-        return changeLog;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private DatabaseChangeLog getDatabaseChangeLog(String physicalChangeLogLocation, ChangeLogParameters changeLogParameters, ResourceAccessor resourceAccessor) throws ChangeLogParseException {
-        ChangeLogParser supportingParser = getParsers()
-            .filter(parser -> parser.supports(physicalChangeLogLocation, resourceAccessor))
-            .findFirst()
-            .orElseThrow(() -> new IllegalArgumentException("Change log file type not supported"));
+        ChangeLogParser supportingParser = getParsers().filter(parser -> parser.supports(physicalChangeLogLocation, resourceAccessor)).findFirst().orElseThrow(() -> new IllegalArgumentException("Change log file type not supported"));
         return supportingParser.parse(physicalChangeLogLocation, changeLogParameters, resourceAccessor);
     }
 
@@ -90,18 +67,16 @@ public class LintAwareChangeLogParser implements ChangeLogParser {
 
     @Override
     public boolean supports(String changeLogFile, ResourceAccessor resourceAccessor) {
-        return getParsers().anyMatch(parser -> parser.supports(changeLogFile, resourceAccessor));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getPriority() {
-        return 100;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void loadConfig(ResourceAccessor resourceAccessor) {
-        if (config == null) {
-            config = configLoader.load(resourceAccessor);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void checkForFilesNotIncluded(Config config, ResourceAccessor resourceAccessor) throws ChangeLogParseException {
@@ -122,10 +97,7 @@ public class LintAwareChangeLogParser implements ChangeLogParser {
 
     private Collection<String> getFilesInDirectory(String path, ResourceAccessor resourceAccessor) {
         try {
-            return resourceAccessor.list(null, path, true, false, true)
-                .stream()
-                .map(fullPath -> fullPath.substring(fullPath.lastIndexOf(path)))
-                .collect(Collectors.toSet());
+            return resourceAccessor.list(null, path, true, false, true).stream().map(fullPath -> fullPath.substring(fullPath.lastIndexOf(path))).collect(Collectors.toSet());
         } catch (IOException e) {
             return Collections.emptyList();
         }
@@ -148,9 +120,6 @@ public class LintAwareChangeLogParser implements ChangeLogParser {
     }
 
     private Stream<ChangeLogParser> getParsers() {
-        return ChangeLogParserFactory.getInstance().getParsers()
-            .stream()
-            .filter(parser -> !(parser instanceof LintAwareChangeLogParser));
+        return ChangeLogParserFactory.getInstance().getParsers().stream().filter(parser -> !(parser instanceof LintAwareChangeLogParser));
     }
-
 }

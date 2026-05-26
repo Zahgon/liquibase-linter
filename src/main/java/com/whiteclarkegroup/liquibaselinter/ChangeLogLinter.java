@@ -9,67 +9,23 @@ import liquibase.change.core.*;
 import liquibase.changelog.ChangeSet;
 import liquibase.changelog.DatabaseChangeLog;
 import liquibase.exception.ChangeLogParseException;
-
 import java.util.List;
 
 public class ChangeLogLinter {
 
-    public static final List<Class> DDL_CHANGE_TYPES =
-        ImmutableList.<Class>builder()
-            .add(DropViewChange.class)
-            .add(AddUniqueConstraintChange.class)
-            .add(DropColumnChange.class)
-            .add(DropIndexChange.class)
-            .add(AddForeignKeyConstraintChange.class)
-            .add(ModifyDataTypeChange.class)
-            .add(DropNotNullConstraintChange.class)
-            .add(RenameTableChange.class)
-            .add(MergeColumnChange.class)
-            .add(AlterSequenceChange.class)
-            .add(CreateIndexChange.class)
-            .add(RenameViewChange.class)
-            .add(DropPrimaryKeyChange.class)
-            .add(DropUniqueConstraintChange.class)
-            .add(DropSequenceChange.class)
-            .add(RenameSequenceChange.class)
-            .add(CreateSequenceChange.class)
-            .add(AddNotNullConstraintChange.class)
-            .add(DropDefaultValueChange.class)
-            .add(AddColumnChange.class)
-            .add(DropTableChange.class)
-            .add(DropAllForeignKeyConstraintsChange.class)
-            .add(CreateViewChange.class)
-            .add(CreateTableChange.class)
-            .add(RenameColumnChange.class)
-            .add(CreateProcedureChange.class)
-            .add(DropForeignKeyConstraintChange.class)
-            .add(DropProcedureChange.class)
-            .add(AddPrimaryKeyChange.class)
-            .add(AddDefaultValueChange.class)
-            .build();
-    public static final List<Class> DML_CHANGE_TYPES =
-        ImmutableList.<Class>builder()
-            .add(InsertDataChange.class)
-            .add(UpdateDataChange.class)
-            .add(DeleteDataChange.class)
-            .add(LoadDataChange.class)
-            .add(LoadUpdateDataChange.class)
-            .build();
+    public static final List<Class> DDL_CHANGE_TYPES = ImmutableList.<Class>builder().add(DropViewChange.class).add(AddUniqueConstraintChange.class).add(DropColumnChange.class).add(DropIndexChange.class).add(AddForeignKeyConstraintChange.class).add(ModifyDataTypeChange.class).add(DropNotNullConstraintChange.class).add(RenameTableChange.class).add(MergeColumnChange.class).add(AlterSequenceChange.class).add(CreateIndexChange.class).add(RenameViewChange.class).add(DropPrimaryKeyChange.class).add(DropUniqueConstraintChange.class).add(DropSequenceChange.class).add(RenameSequenceChange.class).add(CreateSequenceChange.class).add(AddNotNullConstraintChange.class).add(DropDefaultValueChange.class).add(AddColumnChange.class).add(DropTableChange.class).add(DropAllForeignKeyConstraintsChange.class).add(CreateViewChange.class).add(CreateTableChange.class).add(RenameColumnChange.class).add(CreateProcedureChange.class).add(DropForeignKeyConstraintChange.class).add(DropProcedureChange.class).add(AddPrimaryKeyChange.class).add(AddDefaultValueChange.class).build();
+
+    public static final List<Class> DML_CHANGE_TYPES = ImmutableList.<Class>builder().add(InsertDataChange.class).add(UpdateDataChange.class).add(DeleteDataChange.class).add(LoadDataChange.class).add(LoadUpdateDataChange.class).build();
 
     public void lintChangeLog(final DatabaseChangeLog databaseChangeLog, Config config, RuleRunner ruleRunner) throws ChangeLogParseException {
-        if (shouldLint(databaseChangeLog, config, ruleRunner)) {
-            ruleRunner.checkChangeLog(databaseChangeLog);
-        }
-        lintChangeSets(databaseChangeLog, config, ruleRunner);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void lintChangeSets(DatabaseChangeLog databaseChangeLog, Config config, RuleRunner ruleRunner) throws ChangeLogParseException {
         final List<ChangeSet> changeSets = databaseChangeLog.getChangeSets();
-
         for (ChangeSet changeSet : changeSets) {
             if (shouldLint(changeSet, config, ruleRunner)) {
                 ruleRunner.checkChangeSet(changeSet);
-
                 for (Change change : changeSet.getChanges()) {
                     ruleRunner.checkChange(change);
                 }
@@ -78,9 +34,7 @@ public class ChangeLogLinter {
     }
 
     private boolean shouldLint(DatabaseChangeLog changeLog, Config config, RuleRunner ruleRunner) {
-        return isEnabled(config, ruleRunner)
-            && !isFilePathIgnored(changeLog.getFilePath(), config)
-            && !hasAlreadyBeenParsed(changeLog.getFilePath(), ruleRunner);
+        return isEnabled(config, ruleRunner) && !isFilePathIgnored(changeLog.getFilePath(), config) && !hasAlreadyBeenParsed(changeLog.getFilePath(), ruleRunner);
     }
 
     private boolean isEnabled(Config config, RuleRunner ruleRunner) {
@@ -92,16 +46,12 @@ public class ChangeLogLinter {
     }
 
     private boolean shouldLint(ChangeSet changeSet, Config config, RuleRunner ruleRunner) {
-        return isEnabled(config, ruleRunner)
-            && !isContextIgnored(changeSet, config)
-            && !isFilePathIgnored(changeSet.getFilePath(), config)
-            && !hasAlreadyBeenParsed(changeSet.getFilePath(), ruleRunner);
+        return isEnabled(config, ruleRunner) && !isContextIgnored(changeSet, config) && !isFilePathIgnored(changeSet.getFilePath(), config) && !hasAlreadyBeenParsed(changeSet.getFilePath(), ruleRunner);
     }
 
     private boolean isContextIgnored(ChangeSet changeSet, Config config) {
         if (config.getIgnoreContextPattern() != null && changeSet.getContexts() != null && !changeSet.getContexts().getContexts().isEmpty()) {
-            return changeSet.getContexts().getContexts().stream()
-                .allMatch(context -> config.getIgnoreContextPattern().matcher(context).matches());
+            return changeSet.getContexts().getContexts().stream().allMatch(context -> config.getIgnoreContextPattern().matcher(context).matches());
         }
         return false;
     }
@@ -113,5 +63,4 @@ public class ChangeLogLinter {
         }
         return false;
     }
-
 }

@@ -7,9 +7,11 @@ import liquibase.change.AbstractChange;
 import liquibase.change.core.CreateTableChange;
 import liquibase.change.core.RenameTableChange;
 
-@AutoService({ChangeRule.class})
+@AutoService({ ChangeRule.class })
 public class TableNameRuleImpl extends AbstractLintRule implements ChangeRule<AbstractChange> {
+
     private static final String NAME = "table-name";
+
     private static final String MESSAGE = "Table name does not follow pattern";
 
     public TableNameRuleImpl() {
@@ -18,22 +20,22 @@ public class TableNameRuleImpl extends AbstractLintRule implements ChangeRule<Ab
 
     @Override
     public Class<AbstractChange> getChangeType() {
-        return AbstractChange.class;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean supports(AbstractChange change) {
-        return change instanceof CreateTableChange || change instanceof RenameTableChange;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean invalid(AbstractChange change) {
-        return checkMandatoryPattern(getTableName(change), change);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getMessage(AbstractChange change) {
-        return formatMessage(getTableName(change), getConfig().getPatternString());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private String getTableName(AbstractChange change) {

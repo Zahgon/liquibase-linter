@@ -5,9 +5,11 @@ import com.whiteclarkegroup.liquibaselinter.config.rules.AbstractLintRule;
 import com.whiteclarkegroup.liquibaselinter.config.rules.ChangeRule;
 import liquibase.change.core.DropNotNullConstraintChange;
 
-@AutoService({ChangeRule.class})
+@AutoService({ ChangeRule.class })
 public class DropNotNullRequireColumnDataTypeRuleImpl extends AbstractLintRule implements ChangeRule<DropNotNullConstraintChange> {
+
     private static final String NAME = "drop-not-null-require-column-data-type";
+
     private static final String MESSAGE = "Drop not null constraint column data type attribute must be populated";
 
     public DropNotNullRequireColumnDataTypeRuleImpl() {
@@ -16,12 +18,11 @@ public class DropNotNullRequireColumnDataTypeRuleImpl extends AbstractLintRule i
 
     @Override
     public Class<DropNotNullConstraintChange> getChangeType() {
-        return DropNotNullConstraintChange.class;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean invalid(DropNotNullConstraintChange dropNotNullConstraintChange) {
-        return checkNotBlank(dropNotNullConstraintChange.getColumnDataType());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -7,9 +7,11 @@ import liquibase.change.AbstractChange;
 import liquibase.change.core.CreateTableChange;
 import liquibase.change.core.RenameTableChange;
 
-@AutoService({ChangeRule.class})
+@AutoService({ ChangeRule.class })
 public class TableNameLengthRuleImpl extends AbstractLintRule implements ChangeRule<AbstractChange> {
+
     private static final String NAME = "table-name-length";
+
     private static final String MESSAGE = "Table '%s' name must not be longer than %d";
 
     public TableNameLengthRuleImpl() {
@@ -18,23 +20,22 @@ public class TableNameLengthRuleImpl extends AbstractLintRule implements ChangeR
 
     @Override
     public Class<AbstractChange> getChangeType() {
-        return AbstractChange.class;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean supports(AbstractChange change) {
-        return change instanceof CreateTableChange || change instanceof RenameTableChange;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean invalid(AbstractChange change) {
-        String tableName = getTableName(change);
-        return tableName != null && checkMaxLength(tableName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getMessage(AbstractChange change) {
-        return formatMessage(getTableName(change), getConfig().getMaxLength());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private String getTableName(AbstractChange change) {

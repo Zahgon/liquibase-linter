@@ -6,9 +6,11 @@ import com.whiteclarkegroup.liquibaselinter.config.rules.ChangeRule;
 import liquibase.change.Change;
 import liquibase.change.DatabaseChange;
 
-@AutoService({ChangeRule.class})
+@AutoService({ ChangeRule.class })
 public class IllegalChangeTypesRuleImpl extends AbstractLintRule implements ChangeRule<Change> {
+
     private static final String NAME = "illegal-change-types";
+
     private static final String MESSAGE = "Change type '%s' is not allowed in this project";
 
     public IllegalChangeTypesRuleImpl() {
@@ -17,16 +19,12 @@ public class IllegalChangeTypesRuleImpl extends AbstractLintRule implements Chan
 
     @Override
     public Class<Change> getChangeType() {
-        return Change.class;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean invalid(Change change) {
-        if (ruleConfig.getValues() != null) {
-            return ruleConfig.getValues().stream()
-                .anyMatch(illegal -> getChangeName(change).equals(illegal) || getChangeClassName(change).equals(illegal));
-        }
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private String getChangeClassName(Change change) {
@@ -39,6 +37,6 @@ public class IllegalChangeTypesRuleImpl extends AbstractLintRule implements Chan
 
     @Override
     public String getMessage(Change change) {
-        return formatMessage(change.getClass().getCanonicalName());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

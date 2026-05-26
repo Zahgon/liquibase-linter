@@ -6,9 +6,13 @@ import liquibase.changelog.DatabaseChangeLog;
 public final class ReportItem {
 
     private final String filePath;
+
     private final String changeSetId;
+
     private final String rule;
+
     private final ReportItemType type;
+
     private final String message;
 
     private ReportItem(String filePath, String changeSetId, String rule, ReportItemType type, String message) {
@@ -20,11 +24,11 @@ public final class ReportItem {
     }
 
     public static ReportItem error(DatabaseChangeLog databaseChangeLog, ChangeSet changeSet, String rule, String message) {
-        return new ReportItem(getFilePath(databaseChangeLog, changeSet), getChangeSetId(changeSet), rule, ReportItemType.ERROR, message);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static ReportItem ignored(DatabaseChangeLog databaseChangeLog, ChangeSet changeSet, String rule, String message) {
-        return new ReportItem(getFilePath(databaseChangeLog, changeSet), getChangeSetId(changeSet), rule, ReportItemType.IGNORED, message);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static String getChangeSetId(ChangeSet changeSet) {
@@ -45,27 +49,27 @@ public final class ReportItem {
     }
 
     public String getFilePath() {
-        return filePath;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getChangeSetId() {
-        return changeSetId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getRule() {
-        return rule;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ReportItemType getType() {
-        return type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getMessage() {
-        return message;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public enum ReportItemType {
-        ERROR,
-        IGNORED
+
+        ERROR, IGNORED
     }
 }

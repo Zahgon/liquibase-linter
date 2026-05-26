@@ -6,7 +6,6 @@ import com.whiteclarkegroup.liquibaselinter.config.rules.ChangeRule;
 import liquibase.change.AbstractChange;
 import liquibase.change.ColumnConfig;
 import liquibase.change.core.*;
-
 import java.util.Collection;
 import java.util.Collections;
 import java.util.stream.Collectors;
@@ -42,9 +41,11 @@ public class ObjectNameRulesImpl {
         return Collections.emptyList();
     }
 
-    @AutoService({ChangeRule.class})
+    @AutoService({ ChangeRule.class })
     public static class ObjectNameRuleImpl extends AbstractLintRule implements ChangeRule<AbstractChange> {
+
         private static final String NAME = "object-name";
+
         private static final String MESSAGE = "Object name does not follow pattern";
 
         public ObjectNameRuleImpl() {
@@ -53,30 +54,30 @@ public class ObjectNameRulesImpl {
 
         @Override
         public Class<AbstractChange> getChangeType() {
-            return AbstractChange.class;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean supports(AbstractChange change) {
-            return doesSupport(change);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean invalid(AbstractChange change) {
-            return getObjectNames(change).stream().anyMatch(objectName -> checkMandatoryPattern(objectName, change));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String getMessage(AbstractChange change) {
-            String joined = getObjectNames(change).stream().filter(objectName -> checkMandatoryPattern(objectName, change)).collect(Collectors.joining(","));
-            return formatMessage(joined, getConfig().getPatternString());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
-    @AutoService({ChangeRule.class})
+    @AutoService({ ChangeRule.class })
     public static class ObjectNameLengthRuleImpl extends AbstractLintRule implements ChangeRule<AbstractChange> {
+
         private static final String NAME = "object-name-length";
+
         private static final String MESSAGE = "Object name '%s' must be less than %d characters";
 
         public ObjectNameLengthRuleImpl() {
@@ -85,24 +86,22 @@ public class ObjectNameRulesImpl {
 
         @Override
         public Class<AbstractChange> getChangeType() {
-            return AbstractChange.class;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean supports(AbstractChange change) {
-            return doesSupport(change);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean invalid(AbstractChange change) {
-            return getObjectNames(change).stream().anyMatch(this::checkMaxLength);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String getMessage(AbstractChange change) {
-            String joined = getObjectNames(change).stream().filter(this::checkMaxLength).collect(Collectors.joining(","));
-            return formatMessage(joined, getConfig().getMaxLength());
-
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

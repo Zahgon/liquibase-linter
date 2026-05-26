@@ -2,7 +2,6 @@ package com.whiteclarkegroup.liquibaselinter.report;
 
 import liquibase.changelog.ChangeSet;
 import liquibase.changelog.DatabaseChangeLog;
-
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
@@ -14,35 +13,34 @@ public class Report {
     private final Collection<ReportItem> reportItems = new ArrayList<>();
 
     public Collection<ReportItem> getReportItems() {
-        return reportItems;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Map<String, List<ReportItem>> getByFileName() {
-        return reportItems.stream().collect(Collectors.groupingBy(ReportItem::getFilePath));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public long countErrors() {
-        return reportItems.stream().filter(item -> item.getType() == ReportItem.ReportItemType.ERROR).count();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public long countIgnored() {
-        return reportItems.stream().filter(item -> item.getType() == ReportItem.ReportItemType.IGNORED).count();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean hasItems() {
-        return !reportItems.isEmpty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void merge(Report report) {
-        reportItems.addAll(report.getReportItems());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addIgnored(DatabaseChangeLog databaseChangeLog, ChangeSet changeSet, String rule, String errorMessage) {
-        reportItems.add(ReportItem.ignored(databaseChangeLog, changeSet, rule, errorMessage));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addError(DatabaseChangeLog databaseChangeLog, ChangeSet changeSet, String rule, String errorMessage) {
-        reportItems.add(ReportItem.error(databaseChangeLog, changeSet, rule, errorMessage));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

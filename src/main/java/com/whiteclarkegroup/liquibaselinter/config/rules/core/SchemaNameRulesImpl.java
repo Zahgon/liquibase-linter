@@ -1,12 +1,10 @@
 package com.whiteclarkegroup.liquibaselinter.config.rules.core;
 
-
 import com.google.auto.service.AutoService;
 import com.whiteclarkegroup.liquibaselinter.config.rules.AbstractLintRule;
 import com.whiteclarkegroup.liquibaselinter.config.rules.ChangeRule;
 import liquibase.change.AbstractChange;
 import liquibase.change.core.*;
-
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.Collections;
@@ -97,10 +95,11 @@ public class SchemaNameRulesImpl {
         return Collections.emptyList();
     }
 
-    @AutoService({ChangeRule.class})
+    @AutoService({ ChangeRule.class })
     public static class SchemaNameRuleImpl extends AbstractLintRule implements ChangeRule<AbstractChange> {
 
         private static final String NAME = "schema-name";
+
         private static final String MESSAGE = "Schema name '%s' does not follow pattern '%s'";
 
         public SchemaNameRuleImpl() {
@@ -109,31 +108,30 @@ public class SchemaNameRulesImpl {
 
         @Override
         public Class<AbstractChange> getChangeType() {
-            return AbstractChange.class;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean supports(AbstractChange change) {
-            return doesSupport(change);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean invalid(AbstractChange change) {
-            return getSchemaName(change).stream().anyMatch(schemaName -> checkPattern(schemaName, change));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String getMessage(AbstractChange change) {
-            String joined = getSchemaName(change).stream().filter(schemaName -> checkMandatoryPattern(schemaName, change)).collect(Collectors.joining(","));
-            return formatMessage(joined, getConfig().getPatternString());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
-    @AutoService({ChangeRule.class})
+    @AutoService({ ChangeRule.class })
     public static class NoSchemaNameRuleImpl extends AbstractLintRule implements ChangeRule<AbstractChange> {
 
         private static final String NAME = "no-schema-name";
+
         private static final String MESSAGE = "Schema names are not allowed in this project";
 
         public NoSchemaNameRuleImpl() {
@@ -142,13 +140,12 @@ public class SchemaNameRulesImpl {
 
         @Override
         public Class<AbstractChange> getChangeType() {
-            return AbstractChange.class;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean invalid(AbstractChange change) {
-            return getSchemaName(change).stream().anyMatch(this::checkBlank);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
-
 }

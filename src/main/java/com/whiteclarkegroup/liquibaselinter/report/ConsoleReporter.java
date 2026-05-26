@@ -2,10 +2,8 @@ package com.whiteclarkegroup.liquibaselinter.report;
 
 import org.fusesource.jansi.Ansi;
 import org.fusesource.jansi.AnsiConsole;
-
 import java.util.List;
 import java.util.Map;
-
 import static java.util.stream.Collectors.groupingBy;
 import static org.fusesource.jansi.Ansi.ansi;
 
@@ -15,34 +13,22 @@ public class ConsoleReporter implements Reporter {
 
     @Override
     public void processReport(Report report) {
-        installAnsi();
-        StringBuilder output = new StringBuilder();
-        report.getByFileName().forEach((fileName, items) -> {
-            printFileName(output, fileName);
-            final Map<String, List<ReportItem>> groupedByChangeSet = items.stream().collect(groupingBy(ReportItem::getChangeSetId));
-            printByChangeSet(output, groupedByChangeSet);
-        });
-        printToConsole(output);
-        uninstallAnsi();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void printByChangeSet(StringBuilder output, Map<String, List<ReportItem>> groupedByChangeSet) {
-        groupedByChangeSet.entrySet().stream()
-            .sorted(Map.Entry.comparingByKey())
-            .forEach(entry -> {
-                printChangeSetLine(output, entry.getKey());
-                final Map<ReportItem.ReportItemType, List<ReportItem>> groupedByType = entry.getValue().stream().collect(groupingBy(ReportItem::getType));
-                printRulesByType(output, groupedByType);
-            });
+        groupedByChangeSet.entrySet().stream().sorted(Map.Entry.comparingByKey()).forEach(entry -> {
+            printChangeSetLine(output, entry.getKey());
+            final Map<ReportItem.ReportItemType, List<ReportItem>> groupedByType = entry.getValue().stream().collect(groupingBy(ReportItem::getType));
+            printRulesByType(output, groupedByType);
+        });
     }
 
     private void printRulesByType(StringBuilder output, final Map<ReportItem.ReportItemType, List<ReportItem>> groupedByType) {
-        groupedByType.entrySet().stream()
-            .sorted(Map.Entry.comparingByKey())
-            .forEach(entry -> {
-                printTypeLine(output, entry.getKey());
-                entry.getValue().forEach(itemByType -> printRuleLine(output, itemByType));
-            });
+        groupedByType.entrySet().stream().sorted(Map.Entry.comparingByKey()).forEach(entry -> {
+            printTypeLine(output, entry.getKey());
+            entry.getValue().forEach(itemByType -> printRuleLine(output, itemByType));
+        });
     }
 
     private void printFileName(StringBuilder output, String fileName) {
@@ -70,7 +56,7 @@ public class ConsoleReporter implements Reporter {
     }
 
     private String getType(ReportItem.ReportItemType type) {
-        switch (type) {
+        switch(type) {
             case ERROR:
                 return coloured(Ansi.Color.RED, type.name());
             case IGNORED:
@@ -85,11 +71,10 @@ public class ConsoleReporter implements Reporter {
     }
 
     protected void installAnsi() {
-        AnsiConsole.systemInstall();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void uninstallAnsi() {
-        AnsiConsole.systemInstall();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

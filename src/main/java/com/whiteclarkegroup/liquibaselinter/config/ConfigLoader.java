@@ -6,7 +6,6 @@ import com.google.common.collect.ListMultimap;
 import com.whiteclarkegroup.liquibaselinter.config.rules.RuleConfig;
 import liquibase.exception.UnexpectedLiquibaseException;
 import liquibase.resource.ResourceAccessor;
-
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.List;
@@ -14,29 +13,19 @@ import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Stream;
-
 import static java.lang.System.getProperty;
 import static java.util.stream.Collectors.toList;
 
 public class ConfigLoader {
 
     public static final String LQLINT_CONFIG = "/lqlint.json";
+
     public static final String LQLINT_CONFIG_CLASSPATH = "lqlint.json";
+
     public static final String LQLINT_CONFIG_PATH_PROPERTY = "lqlint.config.path";
 
     public Config load(ResourceAccessor resourceAccessor) {
-        List<String> configPaths = Stream.of(getProperty(LQLINT_CONFIG_PATH_PROPERTY), LQLINT_CONFIG, LQLINT_CONFIG_CLASSPATH).filter(Objects::nonNull).collect(toList());
-        try {
-            for (String configPath : configPaths) {
-                Config config = loadConfig(resourceAccessor, configPath);
-                if (config != null) {
-                    return config;
-                }
-            }
-        } catch (IOException e) {
-            throw new UnexpectedLiquibaseException("Failed to load lq lint config file", e);
-        }
-        throw new UnexpectedLiquibaseException("Failed to load lq lint config file");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Config loadConfig(ResourceAccessor resourceAccessor, String path) throws IOException {
@@ -56,7 +45,6 @@ public class ConfigLoader {
         final ListMultimap<String, RuleConfig> configRules = Optional.ofNullable(config.getRules()).orElse(ArrayListMultimap.create());
         final ImmutableListMultimap.Builder<String, RuleConfig> combinedRules = new ImmutableListMultimap.Builder<>();
         combinedRules.putAll(configRules);
-
         config.getImports().forEach(path -> {
             try {
                 final Config importedConfig = loadConfig(resourceAccessor, path);
@@ -77,5 +65,4 @@ public class ConfigLoader {
         });
         return new Config.Builder(config).withRules(combinedRules.build()).withImports().build();
     }
-
 }

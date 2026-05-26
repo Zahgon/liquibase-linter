@@ -3,7 +3,6 @@ package com.whiteclarkegroup.liquibaselinter.config.rules;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import org.springframework.expression.Expression;
 import org.springframework.expression.spel.standard.SpelExpressionParser;
-
 import java.util.List;
 import java.util.Optional;
 import java.util.regex.Pattern;
@@ -14,15 +13,25 @@ public class RuleConfig {
     private static final String DYNAMIC_VALUE = "{{value}}";
 
     private final boolean enabled;
+
     private final String condition;
+
     private final String patternString;
+
     private final String dynamicValue;
+
     private final List<String> values;
+
     private final Integer maxLength;
+
     private final String errorMessage;
+
     private final String enableAfter;
+
     private Pattern pattern;
+
     private Expression conditionExpression;
+
     private Expression dynamicValueExpression;
 
     private RuleConfig(RuleConfigBuilder builder) {
@@ -37,15 +46,15 @@ public class RuleConfig {
     }
 
     public static RuleConfig enabled() {
-        return RuleConfig.builder().withEnabled(true).build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static RuleConfig disabled() {
-        return RuleConfig.builder().withEnabled(false).build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static RuleConfigBuilder builder() {
-        return new RuleConfigBuilder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private boolean isDynamicPattern() {
@@ -53,110 +62,101 @@ public class RuleConfig {
     }
 
     public boolean isEnabled() {
-        return enabled;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getErrorMessage() {
-        return errorMessage;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<String> getValues() {
-        return values;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Integer getMaxLength() {
-        return maxLength;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getPatternString() {
-        return patternString;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Optional<Expression> getConditionalExpression() {
-        if (conditionExpression == null && condition != null) {
-            conditionExpression = new SpelExpressionParser().parseExpression(condition);
-        }
-        return Optional.ofNullable(conditionExpression);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Optional<Expression> getDynamicValueExpression() {
-        if (dynamicValueExpression == null && dynamicValue != null) {
-            dynamicValueExpression = new SpelExpressionParser().parseExpression(dynamicValue);
-        }
-        return Optional.ofNullable(dynamicValueExpression);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Optional<Pattern> getPattern() {
-        if (pattern == null && patternString != null && !isDynamicPattern()) {
-            pattern = Pattern.compile(patternString);
-        }
-        return Optional.ofNullable(pattern);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean hasPattern() {
-        return patternString != null && !patternString.equals("");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getEnableAfter() {
-        return this.enableAfter;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isEnabledAfter() {
-        return enableAfter != null && !enableAfter.isEmpty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class RuleConfigBuilder {
+
         private boolean enabled = true;
+
         private String errorMessage;
+
         private String condition;
+
         private String pattern;
+
         private String dynamicValue;
+
         private List<String> values;
+
         private Integer maxLength;
+
         private String enableAfter;
 
         public RuleConfigBuilder withEnabled(boolean enabled) {
-            this.enabled = enabled;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public RuleConfigBuilder withErrorMessage(String errorMessage) {
-            this.errorMessage = errorMessage;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public RuleConfigBuilder withCondition(String condition) {
-            this.condition = condition;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public RuleConfigBuilder withPattern(String pattern) {
-            this.pattern = pattern;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public RuleConfigBuilder withDynamicValue(String dynamicValue) {
-            this.dynamicValue = dynamicValue;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public RuleConfigBuilder withValues(List<String> values) {
-            this.values = values;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public RuleConfigBuilder withMaxLength(Integer maxLength) {
-            this.maxLength = maxLength;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public RuleConfigBuilder withEnableAfter(String enableAfter) {
-            this.enableAfter = enableAfter;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public RuleConfig build() {
-            return new RuleConfig(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

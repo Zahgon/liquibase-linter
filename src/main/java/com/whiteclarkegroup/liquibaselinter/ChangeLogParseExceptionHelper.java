@@ -10,18 +10,11 @@ public final class ChangeLogParseExceptionHelper {
     }
 
     public static ChangeLogParseException build(DatabaseChangeLog databaseChangeLog, ChangeSet changeSet, String customMessage) {
-        if (changeSet != null) {
-            final String message = "File name: " + changeSet.getFilePath() + " -- Change Set ID: " + changeSet.getId() + " -- Author: " + changeSet.getAuthor() + " -- Message: " + customMessage;
-            return new ChangeLogParseException(message);
-        } else if (databaseChangeLog != null) {
-            return build(databaseChangeLog, customMessage);
-        }
-        return new ChangeLogParseException(customMessage);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static ChangeLogParseException build(DatabaseChangeLog databaseChangeLog, String customMessage) {
         final String message = "File name: " + databaseChangeLog.getFilePath() + " -- Message: " + customMessage;
         return new ChangeLogParseException(message);
     }
-
 }

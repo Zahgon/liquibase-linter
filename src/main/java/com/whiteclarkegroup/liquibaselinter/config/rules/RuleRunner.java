@@ -9,7 +9,6 @@ import liquibase.change.Change;
 import liquibase.changelog.ChangeSet;
 import liquibase.changelog.DatabaseChangeLog;
 import liquibase.exception.ChangeLogParseException;
-
 import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
@@ -21,15 +20,23 @@ import java.util.stream.Collectors;
 public class RuleRunner {
 
     private static final String LQL_IGNORE_TOKEN = "lql-ignore";
+
     private static final ServiceLoader<ChangeRule> changeRuleServiceLoader = ServiceLoader.load(ChangeRule.class);
+
     private static final ServiceLoader<ChangeLogRule> changeLogRuleServiceLoader = ServiceLoader.load(ChangeLogRule.class);
+
     private static final ServiceLoader<ChangeSetRule> changeSetRuleServiceLoader = ServiceLoader.load(ChangeSetRule.class);
 
     private final Config config;
+
     private final List<ChangeRule> changeRules;
+
     private final List<ChangeSetRule> changeSetRules;
+
     private final List<ChangeLogRule> changeLogRules;
+
     private final Report report = new Report();
+
     private final Set<String> filesParsed;
 
     public RuleRunner(Config config, Set<String> filesParsed) {
@@ -49,56 +56,23 @@ public class RuleRunner {
     }
 
     public Report getReport() {
-        return report;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Set<String> getFilesParsed() {
-        return filesParsed;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void checkChange(Change change) throws ChangeLogParseException {
-        for (ChangeRule changeRule : changeRules) {
-            if (changeRule.getChangeType().isAssignableFrom(change.getClass()) && changeRule.supports(change)) {
-                final List<RuleConfig> configs = config.forRule(changeRule.getName());
-
-                for (RuleConfig ruleConfig : configs) {
-                    if (isEnabled(ruleConfig)) {
-                        changeRule.configure(ruleConfig);
-                        if (ConditionHelper.evaluateCondition(ruleConfig, change) && changeRule.invalid(change)) {
-                            handleViolation(changeRule.getMessage(change), changeRule.getName(), change.getChangeSet().getChangeLog(), change.getChangeSet());
-                        }
-                    }
-                }
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void checkChangeSet(ChangeSet changeSet) throws ChangeLogParseException {
-        for (ChangeSetRule changeSetRule : changeSetRules) {
-            final List<RuleConfig> configs = config.forRule(changeSetRule.getName());
-            for (RuleConfig ruleConfig : configs) {
-                if (isEnabled(ruleConfig)) {
-                    changeSetRule.configure(ruleConfig);
-                    if (ConditionHelper.evaluateCondition(ruleConfig, changeSet) && changeSetRule.invalid(changeSet)) {
-                        handleViolation(changeSetRule.getMessage(changeSet), changeSetRule.getName(), changeSet.getChangeLog(), changeSet);
-                    }
-                }
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void checkChangeLog(DatabaseChangeLog databaseChangeLog) throws ChangeLogParseException {
-        for (ChangeLogRule changeLogRule : changeLogRules) {
-            final List<RuleConfig> configs = config.forRule(changeLogRule.getName());
-            for (RuleConfig ruleConfig : configs) {
-                if (isEnabled(ruleConfig)) {
-                    changeLogRule.configure(ruleConfig);
-                    if (ConditionHelper.evaluateCondition(ruleConfig, databaseChangeLog) && changeLogRule.invalid(databaseChangeLog)) {
-                        handleViolation(changeLogRule.getMessage(databaseChangeLog), changeLogRule.getName(), databaseChangeLog, null);
-                    }
-                }
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void handleViolation(String errorMessage, String rule, DatabaseChangeLog databaseChangeLog, ChangeSet changeSet) throws ChangeLogParseException {
@@ -116,7 +90,8 @@ public class RuleRunner {
         if (comments.endsWith(LQL_IGNORE_TOKEN)) {
             return true;
         }
-        int index = comments.indexOf(LQL_IGNORE_TOKEN + ':'); // see if this specific rule is ignored
+        // see if this specific rule is ignored
+        int index = comments.indexOf(LQL_IGNORE_TOKEN + ':');
         if (index >= 0) {
             final String toIgnore = comments.substring(index + LQL_IGNORE_TOKEN.length() + 1);
             return Arrays.stream(toIgnore.split(",")).anyMatch(ruleName::equalsIgnoreCase);
@@ -125,8 +100,6 @@ public class RuleRunner {
     }
 
     private boolean isEnabled(RuleConfig ruleConfig) {
-        return ruleConfig.isEnabled()
-            && (Strings.isNullOrEmpty(ruleConfig.getEnableAfter()) || filesParsed.contains(ruleConfig.getEnableAfter()));
+        return ruleConfig.isEnabled() && (Strings.isNullOrEmpty(ruleConfig.getEnableAfter()) || filesParsed.contains(ruleConfig.getEnableAfter()));
     }
-
 }

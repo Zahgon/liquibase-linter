@@ -8,9 +8,11 @@ import liquibase.changelog.ChangeSet;
 import liquibase.changelog.DatabaseChangeLog;
 import liquibase.precondition.core.PreconditionContainer;
 
-@AutoService({ChangeLogRule.class, ChangeSetRule.class})
+@AutoService({ ChangeLogRule.class, ChangeSetRule.class })
 public class NoPreconditionsRuleImpl extends AbstractLintRule implements ChangeSetRule, ChangeLogRule {
+
     private static final String NAME = "no-preconditions";
+
     private static final String MESSAGE = "Preconditions are not allowed in this project";
 
     public NoPreconditionsRuleImpl() {
@@ -19,13 +21,11 @@ public class NoPreconditionsRuleImpl extends AbstractLintRule implements ChangeS
 
     @Override
     public boolean invalid(ChangeSet changeSet) {
-        return changeSet.getPreconditions() != null && !changeSet.getPreconditions().getNestedPreconditions().isEmpty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean invalid(DatabaseChangeLog changeLog) {
-        PreconditionContainer preconditions = changeLog.getPreconditions();
-        return preconditions != null
-            && !preconditions.getNestedPreconditions().isEmpty() && !preconditions.getNestedPreconditions().stream().allMatch(pre -> pre instanceof PreconditionContainer);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }
